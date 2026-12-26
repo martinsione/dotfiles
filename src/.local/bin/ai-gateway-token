@@ -1,0 +1,10 @@
+#!/bin/sh
+# Print the credential a coding agent sends to AI Gateway: ai-gateway-token <agent> (claude-code, pi, fx, ...).
+#   macOS: the agent's local token for the Vercel app's keyless proxy (http://127.0.0.1:7384), which signs requests
+#     with the app's Vercel sign-in. The token only works on this machine's loopback.
+#   Linux: there is no proxy, so this is the machine's real key (ai-gateway-key), for https://ai-gateway.vercel.sh.
+agent=${1:?usage: ai-gateway-token <agent>}
+if [ "$(uname)" = Darwin ]; then
+  exec "$HOME/Library/Application Support/Vercel/ai-gateway-local/bin/ai-gateway-local" token "$agent"
+fi
+exec "$HOME/.local/bin/ai-gateway-key"

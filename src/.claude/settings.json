@@ -1,11 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "apiKeyHelper": "$HOME/.local/bin/ai-gateway-key",
+  "apiKeyHelper": "$HOME/.local/bin/ai-gateway-token claude-code",
   "cleanupPeriodDays": 99999,
   "env": {
     "CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK": "1",
     "ENABLE_TOOL_SEARCH": "true",
-    "ANTHROPIC_BASE_URL": "https://ai-gateway.vercel.sh/claude-code",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:7384/claude-code",
     "ANTHROPIC_API_KEY": "",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
     "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek/deepseek-v4.1-flash-1017",

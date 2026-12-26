@@ -8,12 +8,12 @@ dotfiles_dir="$HOME/Developer/martinsione/dotfiles"
 packages_dir="$dotfiles_dir/install/packages/arch"
 # Headless box: no ghostty/zed/Cursor, and ssh config stays the Mac's (it describes how to reach this box)
 symlinks=(
-  src/.claude/settings.json
   src/.config/git
   src/.config/nvim
   src/.config/tmux
   src/.config/zsh
   src/.local/bin/ai-gateway-key
+  src/.local/bin/ai-gateway-token
   src/.zshrc
 )
 
@@ -132,6 +132,19 @@ link_vendor() {
     log "Linked $name ($(ls "$build/skills" | wc -l | tr -d ' ') skills) into ~/.agents/skills/$name and ~/.claw/skills"
 }
 
+# Claude's shared settings point at the Mac's keyless proxy, which doesn't exist here, so this box gets a copy that goes
+# straight to AI Gateway (refreshed on every run of this script)
+render_claude_settings() {
+    local dst="$HOME/.claude/settings.json" tmp
+    mkdir -p "$HOME/.claude"
+    tmp="$(mktemp "$HOME/.claude/settings.json.XXXXXX")"
+    sed 's|http://127.0.0.1:7384/claude-code|https://ai-gateway.vercel.sh/claude-code|' \
+        "$dotfiles_dir/src/.claude/settings.json" > "$tmp"
+    # mv replaces an old symlink instead of writing through it into the repo
+    mv -f "$tmp" "$dst"
+    log "Wrote $dst"
+}
+
 # Claude: register a vendor submodule as a plugin marketplace and install a plugin from it
 install_claude_plugin() {
     local marketplace="$1" plugin="$2" vendor="$3"
@@ -141,9 +154,9 @@ install_claude_plugin() {
     fi
     claude plugin marketplace add "$vendor" &>/dev/null || claude plugin marketplace update "$marketplace" &>/dev/null
     claude plugin install "$plugin@$marketplace" &>/dev/null
-    # `marketplace add` writes this machine's absolute path into the shared settings.json; keep it portable
+    # `marketplace add` writes this machine's absolute path into settings.json; keep it as in the shared one
     perl -pi -e 's|"\Q$ENV{HOME}\E(/Developer/martinsione/dotfiles/src/\.agents/vendor/)|"~$1|' \
-        "$dotfiles_dir/src/.claude/settings.json"
+        "$HOME/.claude/settings.json"
     log "Installed $plugin@$marketplace in Claude"
 }
 
@@ -197,6 +210,7 @@ log "Creating symlinks..."
 for link in "${symlinks[@]}"; do
     create_symlink "$link"
 done
+render_claude_settings
 
 # One AGENTS.md for every coding agent, linked where each reads its global instructions
 for dst in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .pi/agent/AGENTS.md; do

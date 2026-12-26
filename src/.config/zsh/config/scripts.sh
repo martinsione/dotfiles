@@ -1,13 +1,16 @@
-# Vercel AI Gateway key: only ever read from the OS credential store by ai-gateway-key (src/.local/bin),
-# never exported, so it doesn't leak into every process, shell snapshot or log.
-# - Claude Code: settings.json apiKeyHelper runs ai-gateway-key per request
-# - Codex: the kit provider's auth.command reads the same store (written by the Vercel app)
+# Vercel AI Gateway: on the Mac every agent is keyless, through the Vercel app's local proxy (127.0.0.1:7384). Each
+# holds a loopback-only token in its own config, so nothing is set here.
+# Linux has no proxy: agents use the machine's key, only ever read from the OS credential store by ai-gateway-key
+# (src/.local/bin) and never exported, so it doesn't leak into every process, shell snapshot or log.
+# - Claude Code: settings.json apiKeyHelper runs ai-gateway-token, which picks the right one per OS
 # - pi: ~/.pi/agent/auth.json has "key": "!$HOME/.local/bin/ai-gateway-key", so pi runs it itself
 # - opencode, fx only read $AI_GATEWAY_API_KEY, so it's set for each run of them
-for _agent in opencode fx; do
-  eval "$_agent() { AI_GATEWAY_API_KEY=\"\$(ai-gateway-key)\" command $_agent \"\$@\" }"
-done
-unset _agent
+if [[ $OSTYPE == linux* ]]; then
+  for _agent in opencode fx; do
+    eval "$_agent() { AI_GATEWAY_API_KEY=\"\$(ai-gateway-key)\" command $_agent \"\$@\" }"
+  done
+  unset _agent
+fi
 
 # Repos live at ~/Developer/{owner}/{repo} (plus a few at the top level), so glob those instead of walking every tree.
 function find_projects() {
