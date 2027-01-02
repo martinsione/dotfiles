@@ -2,6 +2,12 @@
 *.zcompdump*
 .DS_Store
 node_modules
+src/.config/switchblade/quicklinks.tsv
+src/.config/switchblade/opencode.password
+src/.config/switchblade/opencode.password.tmp.*
+src/.config/switchblade/gif.tsv
+src/.config/switchblade/gif.tsv.tmp.*
+src/.config/switchblade/*.tmp.*
 src/.config/zed/conversations
 src/.config/zed/prompts
 src/.config/zed/themes

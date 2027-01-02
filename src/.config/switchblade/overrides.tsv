@@ -1,0 +1,30 @@
+# switchblade-overrides v2
+H	cmd:window_bottom_half	12	125	⌃⌥↓
+H	cmd:window_bottom_left_quarter	12	38	⌃⌥J
+H	cmd:window_bottom_right_quarter	12	40	⌃⌥K
+H	cmd:window_center	12	8	⌃⌥C
+H	cmd:window_center_third	12	3	⌃⌥F
+H	cmd:window_first_third	12	2	⌃⌥D
+H	cmd:window_first_two_thirds	12	14	⌃⌥E
+H	cmd:window_last_third	12	5	⌃⌥G
+H	cmd:window_last_two_thirds	12	17	⌃⌥T
+H	cmd:window_left_half	12	123	⌃⌥←
+H	cmd:window_make_larger	12	24	⌃⌥=
+H	cmd:window_make_smaller	12	27	⌃⌥-
+H	cmd:window_maximize	12	36	⌃⌥↵
+H	cmd:window_maximize_height	14	126	⌃⌥⇧↑
+H	cmd:window_next_display	13	124	✦→
+H	cmd:window_previous_display	13	123	✦←
+H	cmd:window_restore	12	51	⌃⌥⌫
+H	cmd:window_right_half	12	124	⌃⌥→
+H	cmd:window_top_half	12	126	⌃⌥↑
+H	cmd:window_top_left_quarter	12	32	⌃⌥U
+H	cmd:window_top_right_quarter	12	34	⌃⌥I
+K	cmd+space
+B	1
+HK	0,caps,1,none
+HV	1
+WG	12
+R	0
+F	1
+W	1

@@ -1,0 +1,2 @@
+SWITCHBLADE_SNIPPETS_V1
+;adversarial	adversarial review	text.quote	Help me do an adversarial review on {argument name="pr"}. Find places where it could break, bugs, etc.\n\nFan out subagents to see wether this could be simplified/deslop/reduce diff while retaining same functionality

@@ -10,6 +10,7 @@ symlinks=(
   src/.config/git
   src/.config/nvim
   src/.config/rex
+  src/.config/switchblade
   src/.config/tmux
   src/.config/zed
   src/.config/zsh
